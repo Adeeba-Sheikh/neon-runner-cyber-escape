@@ -1,0 +1,479 @@
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Rajdhani:wght@400;500;600;700&display=swap');
+
+:root {
+  font-family: 'Rajdhani', sans-serif;
+  color: #f4f3ff;
+  background: #070817;
+}
+
+* {
+  box-sizing: border-box;
+  user-select: none;
+}
+
+html,
+body,
+#game {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+}
+
+body {
+  background: #070817;
+}
+
+canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+#game {
+  position: relative;
+}
+
+/* =================================
+   TOP HUD
+================================= */
+
+.hud {
+  position: absolute;
+  z-index: 5;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 18px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  pointer-events: none;
+}
+
+.brand {
+  font: 800 20px Orbitron, sans-serif;
+  letter-spacing: 2px;
+  text-shadow: 0 0 16px #00eaff88;
+}
+
+.brand span {
+  color: #00eaff;
+}
+
+.brand small {
+  display: block;
+  margin-top: 4px;
+  color: #a4a9c8;
+  font: 600 9px Rajdhani, sans-serif;
+  letter-spacing: 3px;
+}
+
+.stats {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.stat {
+  min-width: 78px;
+  padding: 7px 12px;
+  border: 1px solid #39dfff55;
+  background: #090d22cc;
+  backdrop-filter: blur(8px);
+  box-shadow: 0 0 14px #00eaff18;
+}
+
+.stat small {
+  display: block;
+  color: #9da9c8;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
+
+.stat strong {
+  font: 700 19px Orbitron, sans-serif;
+  color: #fff;
+}
+
+#coins {
+  color: #ffe66d;
+}
+
+#distance {
+  color: #6df2ff;
+}
+
+#bestScore {
+  color: #ff79e1;
+}
+
+.icon-btn {
+  pointer-events: auto;
+  width: 42px;
+  height: 42px;
+  border: 1px solid #39dfff88;
+  background: #090d22dd;
+  color: #00eaff;
+  font-size: 18px;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  transition: 0.18s ease;
+}
+
+.icon-btn:hover {
+  background: #00eaff28;
+  box-shadow: 0 0 16px #00eaff66;
+}
+
+.icon-btn.muted {
+  color: #ff5ca8;
+  border-color: #ff5ca888;
+}
+
+/* =================================
+   POWER-UP RACK & COMBO
+================================= */
+
+.powerup-rack {
+  position: absolute;
+  z-index: 2;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  pointer-events: none;
+}
+
+.pu-badge {
+  width: 215px;
+  padding: 7px 12px;
+  background: #090d22dd;
+  border: 1px solid #00eaff66;
+  backdrop-filter: blur(8px);
+}
+
+.pu-head {
+  display: flex;
+  justify-content: space-between;
+  font: 700 10px Orbitron, sans-serif;
+  letter-spacing: 1.5px;
+  margin-bottom: 5px;
+}
+
+.pu-track {
+  width: 100%;
+  height: 5px;
+  background: #1f2544;
+  overflow: hidden;
+}
+
+.pu-fill {
+  width: 100%;
+  height: 100%;
+  transition: width 0.08s linear;
+}
+
+.pu-shield {
+  border-color: #00eaff99;
+  box-shadow: 0 0 16px #00eaff33;
+}
+.pu-shield .pu-head {
+  color: #2eefff;
+}
+.pu-shield .pu-fill {
+  background: linear-gradient(90deg, #00c8ff, #6ff7ff);
+}
+
+.pu-magnet {
+  border-color: #ff36c799;
+  box-shadow: 0 0 16px #ff36c733;
+}
+.pu-magnet .pu-head {
+  color: #ff66d9;
+}
+.pu-magnet .pu-fill {
+  background: linear-gradient(90deg, #ff26c2, #a855ff);
+}
+
+.pu-boost {
+  border-color: #ffd84d99;
+  box-shadow: 0 0 16px #ffd84d33;
+}
+.pu-boost .pu-head {
+  color: #ffe36e;
+}
+.pu-boost .pu-fill {
+  background: linear-gradient(90deg, #ff9900, #ffe66d);
+}
+
+.combo-pill {
+  padding: 5px 14px;
+  border: 1px solid #ffe66d88;
+  background: #17122bee;
+  color: #ffe66d;
+  font: 800 11px Orbitron, sans-serif;
+  letter-spacing: 1.4px;
+  text-shadow: 0 0 10px #ffb70099;
+}
+
+/* =================================
+   OVERLAY SCREENS
+================================= */
+
+.screen {
+  position: absolute;
+  z-index: 4;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: radial-gradient(circle at center, #080d2566, #040511bb);
+  backdrop-filter: blur(5px);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.panel {
+  width: min(460px, 94vw);
+  padding: 34px 28px;
+  text-align: center;
+  border: 1px solid #00eaff77;
+  background: linear-gradient(145deg, #111936f2, #090b1ff2);
+  box-shadow: 0 0 55px #00d9ff2a, inset 0 0 38px #7d35ff18;
+}
+
+.compact {
+  max-width: 390px;
+}
+
+.panel h1 {
+  margin: 12px 0;
+  font: 900 clamp(44px, 10vw, 72px) / 0.95 Orbitron, sans-serif;
+  letter-spacing: -3px;
+  text-shadow: 0 0 24px #00d9ff66;
+}
+
+.panel h1 span {
+  color: #00eaff;
+}
+
+.panel h2 {
+  font: 800 clamp(24px, 6vw, 34px) Orbitron, sans-serif;
+  margin: 12px 0 20px;
+  text-shadow: 0 0 18px #00eaff44;
+}
+
+.eyebrow {
+  color: #ff4edb;
+  font: 700 10px Orbitron, sans-serif;
+  letter-spacing: 2.2px;
+  margin: 0;
+}
+
+.subtitle {
+  color: #bbc4df;
+  font-size: 18px;
+  margin: 12px 0 20px;
+}
+
+.best-banner {
+  display: inline-flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 18px;
+  margin-bottom: 20px;
+  border: 1px solid #ff4edb66;
+  background: #14102ecc;
+  color: #c7cde6;
+  font: 600 12px Orbitron, sans-serif;
+  letter-spacing: 1.5px;
+}
+
+.best-banner strong {
+  color: #ff77e0;
+  font-size: 15px;
+}
+
+.record-badge {
+  display: inline-block;
+  padding: 5px 14px;
+  margin-bottom: 14px;
+  border: 1px solid #ffe66d99;
+  background: #2b2009cc;
+  color: #ffe66d;
+  font: 800 11px Orbitron, sans-serif;
+  letter-spacing: 1.6px;
+  box-shadow: 0 0 16px #ffe66d44;
+}
+
+.primary-btn,
+.secondary-btn,
+.ghost-btn {
+  width: 100%;
+  padding: 14px 20px;
+  font: 800 14px Orbitron, sans-serif;
+  letter-spacing: 1.2px;
+  cursor: pointer;
+  transition: 0.18s ease;
+}
+
+.primary-btn {
+  border: 0;
+  color: #06101c;
+  background: linear-gradient(90deg, #00eaff, #8d6bff);
+  box-shadow: 0 0 24px #00eaff55;
+}
+
+.primary-btn:hover {
+  filter: brightness(1.14);
+  transform: translateY(-1px);
+}
+
+.primary-btn:active {
+  transform: scale(0.98);
+}
+
+.primary-btn span {
+  float: right;
+  font-size: 17px;
+}
+
+.secondary-btn {
+  margin-top: 10px;
+  border: 1px solid #00eaff77;
+  color: #00eaff;
+  background: #0d1633cc;
+}
+
+.secondary-btn:hover {
+  background: #00eaff22;
+}
+
+.ghost-btn {
+  margin-top: 10px;
+  border: 1px solid #ffffff2a;
+  color: #b7c2e2;
+  background: transparent;
+}
+
+.ghost-btn:hover {
+  border-color: #ff4edb88;
+  color: #fff;
+}
+
+.help {
+  color: #9ea8c7;
+  font-size: 12px;
+  line-height: 1.8;
+  letter-spacing: 1px;
+  margin: 22px 0 0;
+}
+
+.results-list {
+  margin-bottom: 20px;
+}
+
+.result {
+  display: flex;
+  justify-content: space-between;
+  color: #aeb8d4;
+  font-size: 16px;
+  border-bottom: 1px solid #ffffff22;
+  padding: 8px 0;
+  margin: 0;
+}
+
+.result strong {
+  color: #00eaff;
+  font-family: Orbitron, sans-serif;
+}
+
+/* =================================
+   SPEED VIGNETTE & BOTTOM HINT
+================================= */
+
+.speed-vignette {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  box-shadow: inset 0 0 90px #00eaff55, inset 0 0 140px #ffd84d22;
+}
+
+.bottom-hint {
+  position: absolute;
+  z-index: 2;
+  bottom: 16px;
+  width: 100%;
+  text-align: center;
+  color: #aab3d0aa;
+  font: 600 9px Orbitron, sans-serif;
+  letter-spacing: 3px;
+  pointer-events: none;
+}
+
+/* =================================
+   RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 680px) {
+  .hud {
+    padding: 12px 14px;
+  }
+
+  .brand {
+    font-size: 14px;
+  }
+
+  .brand small {
+    font-size: 7px;
+  }
+
+  .best-stat {
+    display: none;
+  }
+
+  .stat {
+    min-width: 58px;
+    padding: 5px 7px;
+  }
+
+  .stat strong {
+    font-size: 14px;
+  }
+
+  .stats {
+    gap: 6px;
+  }
+
+  .icon-btn {
+    width: 36px;
+    height: 36px;
+    font-size: 15px;
+  }
+
+  .powerup-rack {
+    top: 74px;
+  }
+
+  .pu-badge {
+    width: 176px;
+    padding: 6px 10px;
+  }
+
+  .bottom-hint {
+    font-size: 8px;
+    letter-spacing: 1.5px;
+  }
+
+  .panel {
+    padding: 24px 18px;
+  }
+}

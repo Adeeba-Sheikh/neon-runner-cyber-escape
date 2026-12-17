@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#070817" />
+    <title>NEON RUNNER // Cyber Escape</title>
+  </head>
+  <body>
+    <div id="game">
+      <div class="hud">
+        <div class="brand">
+          NEON<span>RUNNER</span>
+          <small>CYBER ESCAPE // 2099</small>
+        </div>
+
+        <div class="stats">
+          <div class="stat">
+            <small>SCORE</small>
+            <strong id="score">00000</strong>
+          </div>
+          <div class="stat">
+            <small>DIST</small>
+            <strong id="distance">0m</strong>
+          </div>
+          <div class="stat">
+            <small>COINS</small>
+            <strong id="coins">0</strong>
+          </div>
+          <div class="stat best-stat">
+            <small>BEST</small>
+            <strong id="bestScore">00000</strong>
+          </div>
+          <button id="soundBtn" class="icon-btn" aria-label="Toggle Sound" title="Sound On/Off">🔊</button>
+          <button id="pauseBtn" class="icon-btn" aria-label="Pause" title="Pause (Esc)">Ⅱ</button>
+        </div>
+      </div>
+
+      <div id="powerupRack" class="powerup-rack">
+        <div id="shieldBadge" class="pu-badge pu-shield hidden">
+          <div class="pu-head"><span>SHIELD</span><small id="shieldTimer">10s</small></div>
+          <div class="pu-track"><div id="shieldBar" class="pu-fill"></div></div>
+        </div>
+        <div id="magnetBadge" class="pu-badge pu-magnet hidden">
+          <div class="pu-head"><span>MAGNET</span><small id="magnetTimer">8s</small></div>
+          <div class="pu-track"><div id="magnetBar" class="pu-fill"></div></div>
+        </div>
+        <div id="boostBadge" class="pu-badge pu-boost hidden">
+          <div class="pu-head"><span>BOOST</span><small id="boostTimer">5s</small></div>
+          <div class="pu-track"><div id="boostBar" class="pu-fill"></div></div>
+        </div>
+        <div id="comboStatus" class="combo-pill hidden"></div>
+      </div>
+
+      <div id="startScreen" class="screen">
+        <div class="panel">
+          <p class="eyebrow">SYSTEM ONLINE // RUNNER PROTOCOL</p>
+          <h1>NEON<br /><span>RUNNER</span></h1>
+          <p class="subtitle">Escape the cyber grid. Outrun the system.</p>
+          <div class="best-banner">BEST RUN <strong id="menuBestScore">00000</strong></div>
+          <button id="startBtn" class="primary-btn">PLAY <span>↗</span></button>
+          <p class="help">
+            A / ← LEFT &nbsp;&bull;&nbsp; D / → RIGHT<br />
+            W / ↑ / SPACE JUMP &nbsp;&bull;&nbsp; S / ↓ SLIDE &nbsp;&bull;&nbsp; ESC PAUSE
+          </p>
+        </div>
+      </div>
+
+      <div id="pauseScreen" class="screen hidden">
+        <div class="panel compact">
+          <p class="eyebrow">RUN PAUSED</p>
+          <h2>SYSTEM STANDBY</h2>
+          <button id="resumeBtn" class="primary-btn">RESUME <span>▶</span></button>
+          <button id="pauseRestartBtn" class="secondary-btn">RESTART RUN</button>
+          <button id="pauseMenuBtn" class="ghost-btn">MAIN MENU</button>
+        </div>
+      </div>
+
+      <div id="gameOverScreen" class="screen hidden">
+        <div class="panel compact">
+          <p class="eyebrow">CONNECTION LOST</p>
+          <h2>RUN OVER</h2>
+          <div id="newRecordBadge" class="record-badge hidden">★ NEW HIGH SCORE ★</div>
+          <div class="results-list">
+            <p class="result"><span>FINAL SCORE</span><strong id="finalScore">0</strong></p>
+            <p class="result"><span>BEST SCORE</span><strong id="finalBestScore">0</strong></p>
+            <p class="result"><span>DISTANCE</span><strong id="finalDistance">0m</strong></p>
+            <p class="result"><span>COINS</span><strong id="finalCoins">0</strong></p>
+          </div>
+          <button id="restartBtn" class="primary-btn">RUN AGAIN <span>↗</span></button>
+          <button id="gameOverMenuBtn" class="ghost-btn">MAIN MENU</button>
+        </div>
+      </div>
+
+      <div id="speedFlash" class="speed-vignette hidden"></div>
+      <div class="bottom-hint">DODGE &bull; JUMP &bull; SLIDE &bull; COLLECT</div>
+    </div>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
